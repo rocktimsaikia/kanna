@@ -31,7 +31,7 @@ nav a[aria-current]{background:var(--yel);color:var(--blk)}
 nav a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .tools{display:flex;gap:8px;margin-left:auto}
 input{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:999px;border:0;width:min(240px,100%)}
-button{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--yel);background:transparent;color:#fff;cursor:pointer}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--yel);background:transparent;color:#fff;cursor:pointer;white-space:nowrap}
 button[aria-pressed=true]{background:var(--yel);color:var(--blk)}
 .tips{background:var(--blk);color:#f6f0dd;border-top:1px solid #333}
 .tips .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px 32px}
@@ -51,6 +51,14 @@ h2:first-child{margin-top:0}
 .practice .c:not(.open)::after{content:"Tap to see the Kannada";display:block;margin-top:8px;font-size:14px;color:var(--mute)}
 .practice .c .en{order:-1;font-weight:600;margin:0 0 6px}
 .empty{color:var(--mute)}
+.home nav,.home .tips{display:none}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.cat{display:flex;flex-direction:column;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:24px;color:var(--ink);text-decoration:none}
+.cat:hover{border-color:var(--yel)}
+.cat:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.cat b{font:800 30px/1.1 "Baloo Tamma 2",sans-serif}
+.cat .kn{font-size:20px;color:var(--mute)}
+.cat .n{margin-top:auto;padding-top:8px;color:var(--red);font-weight:800}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 @media(max-width:600px){header svg{display:none}.tools{margin-left:0;width:100%}input{flex:1}}
 </style>
@@ -79,6 +87,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 
 <nav aria-label="Categories">
   <div class="wrap">
+    <a href="#">&larr; All categories</a>
     <a href="#office">Office</a>
     <a href="#auto">Auto ride</a>
     <a href="#shops">Shops and food</a>
@@ -106,6 +115,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 // [kannada, how to say it, meaning, note]
 const D = {
 office: {
+  name: "Office", kn: "ಆಫೀಸ್",
   intro: "Greetings, work talk and the small chat that builds friendships with colleagues.",
   groups: {
     "Greetings": [
@@ -148,6 +158,7 @@ office: {
   }
 },
 auto: {
+  name: "Auto ride", kn: "ಆಟೋ",
   intro: "From stopping an auto to paying at the end. Drivers respect riders who say the area name and fare in Kannada.",
   groups: {
     "Booking and fare": [
@@ -184,6 +195,7 @@ auto: {
   }
 },
 shops: {
+  name: "Shops and food", kn: "ಅಂಗಡಿ, ಹೋಟೆಲ್",
   intro: "Tea stalls, darshinis, restaurants and the corner shop. Numbers at the end for prices.",
   groups: {
     "Tea and coffee": [
@@ -241,7 +253,13 @@ const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";"
 const card = ([kn, ro, en, nt]) => `<button class="c" type="button"><div class="kn" lang="kn">${esc(kn)}</div><div class="ro">${esc(ro)}</div><div class="en">${esc(en)}</div>${nt ? `<div class="nt">${esc(nt)}</div>` : ""}</button>`;
 
 function draw() {
-  const key = D[location.hash.slice(1)] ? location.hash.slice(1) : "office";
+  const key = location.hash.slice(1);
+  document.body.classList.toggle("home", !D[key]);
+  if (!D[key]) {
+    list.innerHTML = `<div class="cats">${Object.entries(D).map(([k, v]) =>
+      `<a class="cat" href="#${k}"><b>${esc(v.name)}</b><span class="kn" lang="kn">${esc(v.kn)}</span><span>${esc(v.intro)}</span><span class="n">${Object.values(v.groups).flat().length} phrases</span></a>`).join("")}</div>`;
+    return;
+  }
   document.querySelectorAll("nav a").forEach(a => a.toggleAttribute("aria-current", a.hash === "#" + key));
   const t = q.value.trim().toLowerCase();
   const html = Object.entries(D[key].groups).map(([g, rows]) => {
@@ -262,7 +280,7 @@ list.addEventListener("click", e => {
   if (c && list.classList.contains("practice")) c.classList.toggle("open");
 });
 q.addEventListener("input", draw);
-addEventListener("hashchange", draw);
+addEventListener("hashchange", () => { scrollTo(0, 0); draw(); });
 addEventListener("claude:export", e => e.detail.setRows("#list",
   Object.entries(D).flatMap(([cat, v]) => Object.entries(v.groups).flatMap(([g, rows]) =>
     rows.map(([kn, ro, en, nt]) => ({ Category: cat, Group: g, Kannada: kn, Say: ro, Meaning: en, Note: nt || "" }))))));
