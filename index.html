@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Namma Kannada</title>
+<meta name="claude:search" content="A phrasebook for learning everyday spoken Kannada the way it is said in Bangalore. Pick office, auto ride or shops, read each phrase in Kannada script with an easy English spelling and meaning, and switch on practice mode to test yourself by tapping cards. Yellow and black auto-rickshaw colours with a red accent, like a pocket travel phrasebook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@500;700;800&family=Noto+Sans+Kannada:wght@400;600&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fffaf0,#14120c);--ink:light-dark(#17140d,#f6f0dd);--mute:light-dark(#5c5546,#b9b09a);
+  --yel:#ffcf1f;--blk:#17140d;--red:light-dark(#c4161c,#ff6a5c);
+  --card:light-dark(#ffffff,#1f1c14);--line:light-dark(#eadfbf,#3a3525)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--yel);color:var(--blk)}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+h1{font:800 clamp(34px,6vw,52px)/1.05 "Baloo Tamma 2",sans-serif;margin:0}
+h1 span{font-family:"Noto Sans Kannada","Baloo Tamma 2",sans-serif;font-weight:600;font-size:.6em;display:block;margin-top:6px}
+header p{margin:12px 0 0;max-width:60ch;font-size:17px}
+header svg{width:clamp(110px,22vw,220px);height:auto}
+nav{position:sticky;top:0;z-index:5;background:var(--blk);color:#fff}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px max(5vw,16px)}
+nav a{color:#fff;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current]{background:var(--yel);color:var(--blk)}
+nav a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tools{display:flex;gap:8px;margin-left:auto}
+input{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:999px;border:0;width:min(240px,100%)}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--yel);background:transparent;color:#fff;cursor:pointer}
+button[aria-pressed=true]{background:var(--yel);color:var(--blk)}
+.tips{background:var(--blk);color:#f6f0dd;border-top:1px solid #333}
+.tips .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px 32px}
+.tips b{color:var(--yel)}
+.tips p{margin:0;font-size:15px}
+h2{font:800 clamp(24px,3vw,32px)/1.1 "Baloo Tamma 2",sans-serif;margin:32px 0 12px}
+h2:first-child{margin-top:0}
+.intro{color:var(--mute);margin:0 0 8px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-align:left;color:var(--ink);font-weight:400;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;width:100%;cursor:default}
+.kn{font:600 22px/1.35 "Noto Sans Kannada",sans-serif}
+.ro{font-weight:800;color:var(--red);margin-top:2px}
+.en{margin-top:6px}
+.nt{margin-top:6px;font-size:14px;color:var(--mute)}
+.practice .c{cursor:pointer}
+.practice .c:not(.open) .kn,.practice .c:not(.open) .ro,.practice .c:not(.open) .nt{display:none}
+.practice .c:not(.open)::after{content:"Tap to see the Kannada";display:block;margin-top:8px;font-size:14px;color:var(--mute)}
+.practice .c .en{order:-1;font-weight:600;margin:0 0 6px}
+.empty{color:var(--mute)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media(max-width:600px){header svg{display:none}.tools{margin-left:0;width:100%}input{flex:1}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>Namma Kannada<span>ನಮ್ಮ ಕನ್ನಡ</span></h1>
+      <p>Everyday Kannada the way Bangalore actually talks: short, friendly and full of English words. Pick where you are and start speaking.</p>
+    </div>
+    <svg viewBox="0 0 220 160" role="img" aria-label="Bangalore auto rickshaw">
+      <ellipse cx="112" cy="146" rx="96" ry="8" fill="#000" opacity=".18"/>
+      <path d="M40 50 Q48 18 100 16 L150 16 Q186 18 192 60 L196 118 L36 118 Z" fill="#17140d"/>
+      <path d="M44 60 Q50 28 100 26 L148 26 Q180 28 186 62 L188 76 L44 76 Z" fill="#2e7d4f"/>
+      <path d="M36 76 L196 76 L198 118 L34 118 Z" fill="#17140d"/>
+      <path d="M58 34 L96 32 L96 74 L52 74 Q52 48 58 34 Z" fill="#cfe9ff" opacity=".85"/>
+      <rect x="104" y="80" width="64" height="30" rx="4" fill="#ffcf1f"/>
+      <rect x="112" y="86" width="40" height="8" rx="2" fill="#17140d"/>
+      <circle cx="62" cy="124" r="18" fill="#17140d"/><circle cx="62" cy="124" r="8" fill="#9a9480"/>
+      <circle cx="170" cy="124" r="18" fill="#17140d"/><circle cx="170" cy="124" r="8" fill="#9a9480"/>
+      <circle cx="40" cy="92" r="7" fill="#fff6c2"/>
+    </svg>
+  </div>
+</header>
+
+<nav aria-label="Categories">
+  <div class="wrap">
+    <a href="#office">Office</a>
+    <a href="#auto">Auto ride</a>
+    <a href="#shops">Shops and food</a>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search phrases" aria-label="Search phrases">
+      <button id="pr" aria-pressed="false">Practice mode</button>
+    </div>
+  </div>
+</nav>
+
+<section class="tips band">
+  <div class="wrap">
+    <p><b>Add "-i" to be polite.</b> Kodi, maadi, banni for strangers, elders, drivers and shop owners. Kodu, maadu, baa only with close friends.</p>
+    <p><b>English verb + maadi works.</b> Adjust maadi, wait maadi, cancel maadi, book maadi. Bangalore talks like this every day.</p>
+    <p><b>Add "-a" to ask.</b> Ide (there is) becomes ide-a? (is there?). Barteera? means "will you come?"</p>
+  </div>
+</section>
+
+<main class="band"><div class="wrap" id="list"></div></main>
+
+<footer class="band"><div class="wrap">Spellings are written the easy way, not in formal transliteration. Long vowels are doubled: "aa", "ee", "oo".</div></footer>
+
+<script>
+{
+// [kannada, how to say it, meaning, note]
+const D = {
+office: {
+  intro: "Greetings, work talk and the small chat that builds friendships with colleagues.",
+  groups: {
+    "Greetings": [
+      ["ನಮಸ್ಕಾರ", "Namaskaara", "Hello (polite)", "Safe with anyone, any time of day."],
+      ["ಹೇಗಿದ್ದೀರಾ?", "Hegiddeera?", "How are you?", "Respectful. With friends: Hegiddiya?"],
+      ["ಚೆನ್ನಾಗಿದೀನಿ, ನೀವು?", "Chennaagideeni, neevu?", "I'm good, and you?"],
+      ["ಏನ್ ಸಮಾಚಾರ?", "Yen samaachaara?", "What's up? / What's new?"],
+      ["ಊಟ ಆಯ್ತಾ?", "Oota aaytha?", "Had lunch?", "Very common office greeting around noon. Reply: Aaytu (done) or Innu illa (not yet)."],
+      ["ತಿಂಡಿ ಆಯ್ತಾ?", "Thindi aaytha?", "Had breakfast?", "The morning version of the same greeting."],
+      ["ಹೋಗಿ ಬರ್ತೀನಿ", "Hogi barteeni", "Bye, see you", "Literally 'I'll go and come'. Kannadigas rarely say just 'I'm going'."],
+      ["ನಾಳೆ ಸಿಗೋಣ", "Naale sigona", "See you tomorrow"]
+    ],
+    "Work talk": [
+      ["ಒಂದು ನಿಮಿಷ", "Ondu nimisha", "One minute"],
+      ["ಸರಿ / ಆಯ್ತು", "Sari / Aaytu", "Okay / Done", "Aaytu also means 'it's finished'."],
+      ["ಮುಗೀತಾ?", "Mugeetha?", "Is it done?"],
+      ["ಇನ್ನೂ ಆಗಿಲ್ಲ", "Innu aagilla", "Not done yet"],
+      ["ಇವತ್ತು ಕೆಲಸ ಜಾಸ್ತಿ ಇದೆ", "Ivattu kelsa jaasti ide", "Lots of work today"],
+      ["ಮೀಟಿಂಗ್ ಯಾವಾಗ?", "Meeting yaavaaga?", "When is the meeting?"],
+      ["ನಾನು ಸ್ವಲ್ಪ ಲೇಟ್ ಆಗ್ತೀನಿ", "Naanu swalpa late aagteeni", "I'll be a little late"],
+      ["ನಾಳೆ ನನಗೆ ಲೀವ್ ಬೇಕು", "Naale nanage leave beku", "I need leave tomorrow"],
+      ["ಗೊತ್ತಾಯ್ತು", "Gottaaytu", "Got it / Understood"],
+      ["ಗೊತ್ತಿಲ್ಲ", "Gottilla", "I don't know"],
+      ["ಅರ್ಥ ಆಗ್ಲಿಲ್ಲ", "Artha aaglilla", "I didn't understand"],
+      ["ಸ್ವಲ್ಪ ನಿಧಾನಕ್ಕೆ ಹೇಳಿ", "Swalpa nidhaanakke heli", "Please say it slowly"],
+      ["ಕನ್ನಡ ಸ್ವಲ್ಪ ಸ್ವಲ್ಪ ಬರುತ್ತೆ", "Kannada swalpa swalpa barutte", "I know a little Kannada", "Say this and people will happily slow down for you."]
+    ],
+    "Small talk": [
+      ["ಟೀಗೆ ಹೋಗೋಣ್ವಾ?", "Tea-ge hogonva?", "Shall we go for tea?"],
+      ["ವಾಶ್‌ರೂಮ್‌ಗೆ ಹೋಗೋಣ", "Washroom-ge hogona", "Let's go to the washroom", "Bangalore says 'washroom' or 'restroom' in English. Hogona = let's go."],
+      ["ವಾಶ್‌ರೂಮ್‌ಗೆ ಹೋಗಿ ಬರ್ತೀನಿ", "Washroom-ge hogi barteeni", "I'll just use the washroom, be right back"],
+      ["ಬನ್ನಿ, ಕೂತ್ಕೊಳ್ಳಿ", "Banni, koothkolli", "Come, have a seat"],
+      ["ಏನ್ ಆಯ್ತು?", "Yen aaytu?", "What happened?"],
+      ["ಪರವಾಗಿಲ್ಲ", "Paravaagilla", "It's okay / No problem", "Also means 'not bad' when someone asks how something was."],
+      ["ಸ್ವಲ್ಪ ಅಡ್ಜಸ್ಟ್ ಮಾಡ್ಕೊಳ್ಳಿ", "Swalpa adjust maadkolli", "Please adjust a little", "The unofficial motto of Bangalore."],
+      ["ಸಕ್ಕತ್ತಾಗಿದೆ", "Sakkattaagide", "It's awesome", "Sakkat = super. Casual slang."],
+      ["ಏನ್ ಮಾಡ್ತಿದೀಯಾ ಮಗಾ?", "Yen maadtideeya maga?", "What are you doing, dude?", "Maga (literally 'son') = bro. Only with friends your age, never seniors."],
+      ["ಹೌದಾ?", "Haudaa?", "Really? / Is it?"]
+    ]
+  }
+},
+auto: {
+  intro: "From stopping an auto to paying at the end. Drivers respect riders who say the area name and fare in Kannada.",
+  groups: {
+    "Booking and fare": [
+      ["ಇಂದಿರಾನಗರಕ್ಕೆ ಬರ್ತೀರಾ?", "Indiranagarakke barteera?", "Will you come to Indiranagar?", "Swap in any place: Koramangala-kke, HSR-ge, Majestic-ge."],
+      ["ಮೀಟರ್ ಹಾಕಿ", "Meter haaki", "Put the meter on"],
+      ["ಎಷ್ಟು ಆಗುತ್ತೆ?", "Eshtu aagutte?", "How much will it be?"],
+      ["ಮೀಟರ್ ಮೇಲೆ ಎಷ್ಟು?", "Meter mele eshtu?", "How much over the meter?", "Drivers often ask for meter plus 20 or 30 rupees."],
+      ["ತುಂಬಾ ಜಾಸ್ತಿ ಆಯ್ತು", "Thumba jaasti aaytu", "That's too much"],
+      ["ಸ್ವಲ್ಪ ಕಮ್ಮಿ ಮಾಡಿ", "Swalpa kammi maadi", "Reduce it a little"],
+      ["ಬರೊಲ್ಲ", "Barolla", "Won't come", "What a driver says when they refuse. Aa kade barolla = won't go that side."],
+      ["ಒಂದೂವರೆ", "Ondoovare", "One and a half (night fare)", "Late at night, drivers ask for one-and-a-half times the meter."]
+    ],
+    "Directions": [
+      ["ನೇರ ಹೋಗಿ", "Nera hogi", "Go straight"],
+      ["ರೈಟ್ ತಗೊಳ್ಳಿ / ಬಲಕ್ಕೆ", "Right tagoli / Balakke", "Take a right", "Bangalore mostly says 'right' and 'left' in English."],
+      ["ಲೆಫ್ಟ್ ತಗೊಳ್ಳಿ / ಎಡಕ್ಕೆ", "Left tagoli / Edakke", "Take a left"],
+      ["ಸಿಗ್ನಲ್ ಹತ್ರ ಲೆಫ್ಟ್", "Signal hatra left", "Left at the signal", "Hatra = near."],
+      ["ಯೂ-ಟರ್ನ್ ತಗೊಳ್ಳಿ", "U-turn tagoli", "Take a U-turn"],
+      ["ಸ್ವಲ್ಪ ಮುಂದೆ", "Swalpa munde", "A little further ahead"],
+      ["ಇಲ್ಲೇ ನಿಲ್ಸಿ", "Ille nilsi", "Stop right here"],
+      ["ಅಲ್ಲಿ ನಿಲ್ಸಿ", "Alli nilsi", "Stop there"],
+      ["ಇನ್ನೂ ಎಷ್ಟು ದೂರ?", "Innu eshtu doora?", "How much further?"],
+      ["ಸ್ವಲ್ಪ ಬೇಗ ಹೋಗಿ", "Swalpa bega hogi", "Go a bit faster"],
+      ["ನಿಧಾನ ಹೋಗಿ", "Nidhaana hogi", "Go slowly"],
+      ["ಸ್ವಲ್ಪ ವೇಟ್ ಮಾಡಿ", "Swalpa wait maadi", "Please wait a bit"],
+      ["ಟ್ರಾಫಿಕ್ ಜಾಸ್ತಿ ಇದೆ", "Traffic jaasti ide", "There's a lot of traffic"]
+    ],
+    "Paying": [
+      ["ಚೇಂಜ್ ಇದೆಯಾ?", "Change ide-a?", "Do you have change?"],
+      ["ಚಿಲ್ಲರೆ ಇಲ್ಲ", "Chillare illa", "I don't have change"],
+      ["ಜಿಪೇ ಮಾಡ್ಲಾ?", "GPay maadla?", "Shall I pay by GPay?", "Works for any UPI app: PhonePe maadla?"],
+      ["ಸ್ಕ್ಯಾನರ್ ಇದೆಯಾ?", "Scanner ide-a?", "Do you have a QR code?", "Bangalore calls the UPI QR code a 'scanner'."]
+    ]
+  }
+},
+shops: {
+  intro: "Tea stalls, darshinis, restaurants and the corner shop. Numbers at the end for prices.",
+  groups: {
+    "Tea and coffee": [
+      ["ಒಂದು ಟೀ ಕೊಡಿ", "Ondu tea kodi", "One tea, please"],
+      ["ಒಂದು ಫಿಲ್ಟರ್ ಕಾಫಿ", "Ondu filter coffee", "One filter coffee"],
+      ["ಬೈಟು ಕಾಫಿ", "Bytu coffee", "One coffee split into two cups", "From 'by two'. Classic darshini order when two friends share."],
+      ["ಸಕ್ಕರೆ ಕಮ್ಮಿ", "Sakkare kammi", "Less sugar"],
+      ["ಸಕ್ಕರೆ ಬೇಡ", "Sakkare beda", "No sugar"],
+      ["ಸ್ಟ್ರಾಂಗ್ ಆಗಿ", "Strong aagi", "Make it strong"],
+      ["ಬಿಸಿ ಬಿಸಿ", "Bisi bisi", "Piping hot"]
+    ],
+    "Restaurant and darshini": [
+      ["ಏನು ಇದೆ?", "Yenu ide?", "What's available?"],
+      ["ಒಂದು ಪ್ಲೇಟ್ ಇಡ್ಲಿ", "Ondu plate idli", "One plate of idli"],
+      ["ಒಂದು ಮಸಾಲೆ ದೋಸೆ", "Ondu masaale dose", "One masala dosa", "Bangalore says 'dose', not 'dosa'."],
+      ["ಮೀಲ್ಸ್ ಇದೆಯಾ?", "Meals ide-a?", "Are meals available?"],
+      ["ಖಾರ ಕಮ್ಮಿ ಮಾಡಿ", "Khaara kammi maadi", "Make it less spicy"],
+      ["ಇನ್ನೂ ಸ್ವಲ್ಪ ಸಾಂಬಾರ್ ಹಾಕಿ", "Innu swalpa saambaar haaki", "A little more sambar, please", "Swap in chutney, saaru (rasam) or anna (rice)."],
+      ["ಸಾಕು", "Saaku", "That's enough"],
+      ["ನೀರು ಕೊಡಿ", "Neeru kodi", "Water, please"],
+      ["ವಾಶ್‌ರೂಮ್ ಎಲ್ಲಿದೆ?", "Washroom ellide?", "Where is the washroom?", "Works in offices, malls and shops too."],
+      ["ಪಾರ್ಸೆಲ್ ಕೊಡಿ", "Parcel kodi", "Pack it to take away"],
+      ["ಚೆನ್ನಾಗಿದೆ", "Chennaagide", "It's tasty / It's good"],
+      ["ಬಿಲ್ ಕೊಡಿ", "Bill kodi", "The bill, please"],
+      ["ಎಷ್ಟು ಆಯ್ತು?", "Eshtu aaytu?", "How much did it come to?"]
+    ],
+    "Shopping": [
+      ["ಇದು ಎಷ್ಟು?", "Idu eshtu?", "How much is this?"],
+      ["ಕೆಜಿಗೆ ಎಷ್ಟು?", "Kejige eshtu?", "How much per kilo?"],
+      ["ಅರ್ಧ ಕೆಜಿ ಕೊಡಿ", "Ardha kg kodi", "Give me half a kilo"],
+      ["ಹಾಲು ಇದೆಯಾ?", "Haalu ide-a?", "Do you have milk?", "Pattern: [thing] ide-a? Works for anything."],
+      ["ಬೇಕು / ಬೇಡ", "Beku / Beda", "I want it / I don't want it"],
+      ["ಹೌದು / ಇಲ್ಲ", "Haudu / Illa", "Yes / No"],
+      ["ಫೈನಲ್ ಎಷ್ಟು?", "Final eshtu?", "What's your final price?"],
+      ["ಕವರ್ ಕೊಡಿ", "Cover kodi", "Give me a bag", "Any carry bag is a 'cover' in Bangalore."]
+    ],
+    "Numbers and money": [
+      ["ಒಂದು, ಎರಡು, ಮೂರು", "Ondu, eradu, mooru", "1, 2, 3"],
+      ["ನಾಲ್ಕು, ಐದು", "Naalku, aidu", "4, 5"],
+      ["ಹತ್ತು", "Hattu", "10"],
+      ["ಇಪ್ಪತ್ತು", "Ippattu", "20"],
+      ["ಐವತ್ತು", "Aivattu", "50"],
+      ["ನೂರು", "Nooru", "100"],
+      ["ಇನ್ನೂರು", "Innooru", "200"],
+      ["ಐನೂರು", "Ainooru", "500"],
+      ["ಸಾವಿರ", "Saavira", "1,000"],
+      ["ನೂರು ರೂಪಾಯಿ", "Nooru roopaayi", "₹100"]
+    ]
+  }
+}
+};
+
+const list = document.getElementById("list"), q = document.getElementById("q"), pr = document.getElementById("pr");
+const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const card = ([kn, ro, en, nt]) => `<button class="c" type="button"><div class="kn" lang="kn">${esc(kn)}</div><div class="ro">${esc(ro)}</div><div class="en">${esc(en)}</div>${nt ? `<div class="nt">${esc(nt)}</div>` : ""}</button>`;
+
+function draw() {
+  const key = D[location.hash.slice(1)] ? location.hash.slice(1) : "office";
+  document.querySelectorAll("nav a").forEach(a => a.toggleAttribute("aria-current", a.hash === "#" + key));
+  const t = q.value.trim().toLowerCase();
+  const html = Object.entries(D[key].groups).map(([g, rows]) => {
+    const hit = rows.filter(r => !t || r.join(" ").toLowerCase().includes(t));
+    return hit.length ? `<h2>${esc(g)}</h2><div class="grid">${hit.map(card).join("")}</div>` : "";
+  }).join("");
+  list.innerHTML = `<p class="intro">${esc(D[key].intro)}</p>` + (html || `<p class="empty">No phrase matches "${esc(q.value)}" here.</p>`);
+}
+
+pr.addEventListener("click", () => {
+  const on = pr.getAttribute("aria-pressed") !== "true";
+  pr.setAttribute("aria-pressed", on);
+  list.classList.toggle("practice", on);
+  list.querySelectorAll(".open").forEach(c => c.classList.remove("open"));
+});
+list.addEventListener("click", e => {
+  const c = e.target.closest(".c");
+  if (c && list.classList.contains("practice")) c.classList.toggle("open");
+});
+q.addEventListener("input", draw);
+addEventListener("hashchange", draw);
+addEventListener("claude:export", e => e.detail.setRows("#list",
+  Object.entries(D).flatMap(([cat, v]) => Object.entries(v.groups).flatMap(([g, rows]) =>
+    rows.map(([kn, ro, en, nt]) => ({ Category: cat, Group: g, Kannada: kn, Say: ro, Meaning: en, Note: nt || "" }))))));
+draw();
+}
+</script>
+</body>
+</html>
